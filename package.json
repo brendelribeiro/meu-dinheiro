@@ -1,0 +1,9 @@
+{
+  "name": "meu-dinheiro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "iniciar": "node servidor.mjs",
+    "testar": "node --test testes/*.teste.js"
+  }
+}

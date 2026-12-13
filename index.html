@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex"> <!-- pede aos buscadores para não listar o app -->
+  <title>Meu Dinheiro</title>
+  <meta name="theme-color" content="#f3f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1a1d" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <nav class="menu" aria-label="Telas">
+    <span class="menu-marca">Meu Dinheiro</span>
+    <a href="#/inicio" data-tela="inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início
+    </a>
+    <a href="#/registrar" data-tela="registrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar
+    </a>
+    <a href="#/extrato" data-tela="extrato">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Extrato
+    </a>
+    <a href="#/metas" data-tela="metas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg>Metas
+    </a>
+    <a href="#/relatorio" data-tela="relatorio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Relatório
+    </a>
+  </nav>
+
+  <!-- Cada tela é desenhada aqui pelo js/app.js -->
+  <main id="tela"></main>
+
+  <!-- Avisos rápidos: "registrado", "excluído · desfazer" -->
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

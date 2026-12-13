@@ -1,0 +1,5 @@
+# Não vão para a internet
+.claude/
+*.mp4
+meu-dinheiro-*.json
+extrato-*.csv
