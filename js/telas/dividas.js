@@ -69,9 +69,53 @@ export function secaoDividas(plano, situacoes) {
       ? html`<p>${quitadas.length ? 'Nenhuma dívida em aberto.' : 'Tem cheque especial, empréstimo ou fatura atrasada? Registre para ver qual pagar primeiro e quando acaba.'}</p>`
       : html`<p class="total-dividas">Faltam <b>${dinheiro(plano.total)}</b></p>
         ${textoPlano(plano)}${textoReserva(plano)}
+        ${simulador(plano)}
         <div class="metas">${plano.pendentes.map((s, i) => cartaoDivida(s, i, plano))}</div>`}
     ${quitadas.length > 0 && html`<p>Quitadas: ${quitadas.map((s) => s.divida.nome).join(', ')}.</p>`}
   </section>`;
+}
+
+// ---------- Simulador: "e se eu pagar R$ X por mês?" ----------
+
+function simulador(plano) {
+  return html`<form class="simular" novalidate>
+    <h3>Quanto separar por mês?</h3>
+    <label>Se eu pagar por mês
+      <input name="valor" inputmode="decimal" placeholder="${numero(plano.porMes || 0)}"></label>
+    <p aria-live="polite" data-resultado>${textoMinimo(plano)}</p>
+  </form>`;
+}
+
+/** Abaixo disto a dívida cresce: os juros do mês mais as parcelas mínimas. */
+function minimoPorMes({ pendentes, juros }) {
+  return Math.max(juros, somar(pendentes.map((s) => Math.min(s.divida.parcela, s.falta))));
+}
+
+function textoMinimo(plano) {
+  return `Digite um valor para ver quando acaba. Com menos de ${dinheiro(minimoPorMes(plano) + 1)} por mês, a dívida não diminui.`;
+}
+
+/** Liga o simulador da tela Metas. Só calcula; não muda nada guardado. */
+export function ligarSimulador(area, plano) {
+  const form = area.querySelector('.simular');
+  if (!form) return;
+  const resultado = form.querySelector('[data-resultado]');
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.valor.addEventListener('input', () => {
+    const valor = lerValor(form.valor.value);
+    if (!form.valor.value.trim()) { resultado.textContent = textoMinimo(plano); return; }
+    if (!valor) { resultado.textContent = 'Digite um valor como 500 ou 1.250,00.'; return; }
+    const sim = simularQuitacao(plano.pendentes, valor);
+    if (!sim.meses) {
+      resultado.textContent = `${dinheiro(valor)} por mês não bastam: os juros crescem mais rápido. Tente pelo menos ${dinheiro(minimoPorMes(plano) + 1)}.`;
+      return;
+    }
+    const diferenca = plano.simulacao.meses && plano.simulacao.juros - sim.juros;
+    resultado.textContent = `Com ${dinheiro(valor)} por mês, você quita tudo em ${plano.quando(sim.meses)} (${sim.meses} ${sim.meses === 1 ? 'mês' : 'meses'})`
+      + `${sim.juros > 0 ? ` e paga cerca de ${dinheiro(sim.juros)} de juros` : ''}.`
+      + `${diferenca > 0 ? ` São ${dinheiro(diferenca)} a menos de juros que no plano atual.` : ''}`
+      + ` Pague primeiro ${plano.pendentes[0].divida.nome}.`;
+  });
 }
 
 function cartaoDivida({ divida, pago, falta, progresso }, i, { simulacao, quando, pendentes }) {

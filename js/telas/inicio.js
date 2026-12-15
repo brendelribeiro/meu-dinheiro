@@ -82,6 +82,12 @@ export async function telaInicio(area) {
         aberta: faturas.find((f) => f.estado === 'aberta'),
       })}
 
+      ${dividas.length === 0 && html`<section class="convite-dividas">
+        <h2>Dívidas</h2>
+        <p>Tem cheque especial, empréstimo, fatura atrasada ou dinheiro emprestado? Cadastre para ver qual quitar primeiro e quanto separar por mês.</p>
+        <a class="secundario" href="#/dividas/nova">Cadastrar dívida</a>
+      </section>`}
+
       <section class="lista-potes">
         <h2>Para gastar</h2>
         ${visiveis.filter((p) => !p.pote.guardar && p.pote.id !== 'dividas').map((p) => linhaPote(p, mes, contas.comprometido, principal))}

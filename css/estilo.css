@@ -308,6 +308,10 @@ input::placeholder { color: var(--apagado); opacity: .7; }
 .dividas .alerta { color: var(--erro); }
 .dividas .contas-topo .secundario { min-height: 44px; padding-inline: 1.1rem; font-size: 1rem; }
 .total-dividas b { font-size: 1.35rem; }
+.simular { margin: 1.25rem 0 1.75rem; padding: 1rem 1.1rem; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--papel); }
+.simular label { display: grid; gap: .3rem; max-width: 260px; font-weight: 600; }
+.simular p { margin: .75rem 0 0; }
+.convite-dividas p { margin: 0 0 .75rem; }
 
 /* ---------- Relatório ---------- */
 

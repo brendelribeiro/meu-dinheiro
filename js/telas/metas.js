@@ -8,7 +8,7 @@ import { avisar, html } from '../interface.js';
 import { avaliarDividas, contaDaDivida } from '../dividas.js';
 import { avaliarMetas, carregarMetas } from '../metas.js';
 import { janelaDePagamento, ligarPagamentos } from './contas.js';
-import { cartaoQuitou, ligarQuitou, planoDeQuitacao, secaoDividas } from './dividas.js';
+import { cartaoQuitou, ligarQuitou, ligarSimulador, planoDeQuitacao, secaoDividas } from './dividas.js';
 import { formularioDeposito, formularioMeta } from './metas-formularios.js';
 
 /**
@@ -66,6 +66,7 @@ export async function telaMetas(area, parte1, parte2) {
   const redesenhar = () => area.isConnected && telaMetas(area);
   ligarPagamentos(area, plano.pendentes.map((s) => ({ conta: contaDaDivida(s), mes, falta: s.falta, extra: true })), redesenhar);
   ligarQuitou(area, config, mes, redesenhar);
+  ligarSimulador(area, plano);
   const aoClicar = (seletor, acao) => area.querySelectorAll(seletor).forEach((botao) =>
     botao.addEventListener('click', async () => {
       botao.disabled = true;
