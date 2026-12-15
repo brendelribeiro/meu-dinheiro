@@ -9,6 +9,7 @@ import { telaContas } from './telas/contas.js';
 import { telaCartao } from './telas/cartao.js';
 import { telaDividas } from './telas/dividas.js';
 import { prepararOffline } from './instalar.js';
+import { iniciarNuvem, lerRetornoDoEmail } from './nuvem.js';
 import { html } from './interface.js';
 
 const TELAS = {
@@ -60,6 +61,15 @@ document.addEventListener('visibilitychange', () => {
   else if (Date.now() - saiuEm > 10 * 60_000 && /^(#\/(inicio|relatorio.*))?$/.test(location.hash)) navegar();
 });
 
+// Dados novos vindos do outro aparelho: redesenha, a não ser que você esteja preenchendo algo.
+window.addEventListener('dados-chegaram', () => {
+  const editando = document.activeElement?.matches('input, select, textarea')
+    || /^#\/(registrar|contas\/|dividas\/|metas\/|cartao\/)/.test(location.hash);
+  if (!editando) navegar();
+});
+
+lerRetornoDoEmail();
 window.addEventListener('hashchange', navegar);
 navegar();
 prepararOffline();
+iniciarNuvem();

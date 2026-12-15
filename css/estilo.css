@@ -383,6 +383,10 @@ input::placeholder { color: var(--apagado); opacity: .7; }
 .percentuais label { display: flex; align-items: center; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid var(--linha); }
 .percentuais input:not([type=radio], [type=checkbox]) { width: 4.5rem; margin-right: .3rem; text-align: right; }
 .config.backup { margin-top: 3rem; }
+.config.nuvem { margin-bottom: 3rem; padding-bottom: 2.25rem; border-bottom: 1px solid var(--linha); }
+.nuvem form { display: grid; gap: .9rem; max-width: 360px; }
+.nuvem label { display: grid; gap: .3rem; font-weight: 600; }
+.nuvem p.erro:empty { display: none; }
 .config.backup [data-conferir] > p { margin: 1rem 0; }
 .config.backup p:last-child { margin-top: .75rem; }
 .planilha { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin: 2rem 0 0; color: var(--apagado); }

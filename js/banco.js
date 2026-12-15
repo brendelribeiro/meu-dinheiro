@@ -1,4 +1,5 @@
-// Guarda os dados no IndexedDB, o banco que já vem no navegador. Nada sai do aparelho.
+// Guarda os dados no IndexedDB, o banco que já vem no navegador. Se você entrar com sua conta
+// em Configurações, o js/nuvem.js copia as mudanças para a nuvem e traz as do outro aparelho.
 //
 // Excluir não apaga o registro: marca "excluidoEm". Isso permite desfazer e, no backup,
 // evita que um item excluído no computador volte ao importar o arquivo do celular.
@@ -37,7 +38,11 @@ async function executar(tabelas, modo, operacao) {
   return new Promise((resolver, falhar) => {
     const transacao = banco.transaction(tabelas, modo);
     const pedido = operacao(transacao);
-    transacao.oncomplete = () => resolver(pedido?.result);
+    transacao.oncomplete = () => {
+      resolver(pedido?.result);
+      // Avisa a sincronização que há algo novo para enviar.
+      if (modo === 'readwrite') dispatchEvent(new Event('dados-mudaram'));
+    };
     transacao.onerror = transacao.onabort = () => falhar(transacao.error);
   });
 }

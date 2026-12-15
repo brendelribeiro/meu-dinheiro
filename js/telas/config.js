@@ -6,6 +6,7 @@ import { hoje, lerValor, numero } from '../formato.js';
 import { avisar, html } from '../interface.js';
 import { POTES } from '../potes.js';
 import { ligarBackup, secaoBackup } from './backup.js';
+import { ligarNuvem, secaoNuvem } from './nuvem.js';
 
 export async function telaConfig(area) {
   const config = await carregarConfig();
@@ -14,6 +15,7 @@ export async function telaConfig(area) {
 
   area.innerHTML = html`
     <h1>Configurações</h1>
+    ${secaoNuvem()}
     <form class="config" novalidate autocomplete="off">
       <section>
         <h2>Valor da sua hora</h2>
@@ -63,7 +65,8 @@ export async function telaConfig(area) {
     ${secaoBackup()}`;
 
   ligarBackup(area, () => area.isConnected && telaConfig(area));
-  const form = area.querySelector('form');
+  ligarNuvem(area, () => area.isConnected && telaConfig(area));
+  const form = area.querySelector('form.config');
   const campo = form.elements;
   const soma = area.querySelector('.soma');
 

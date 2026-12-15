@@ -10,10 +10,10 @@ const ARQUIVOS = [
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-recortavel.png',
   'js/app.js', 'js/backup.js', 'js/banco.js', 'js/calculos.js', 'js/cartao.js', 'js/componentes.js', 'js/config.js',
   'js/contas.js', 'js/desejos.js', 'js/dividas.js', 'js/formato.js', 'js/instalar.js', 'js/interface.js', 'js/metas.js',
-  'js/potes.js', 'js/relatorio.js',
+  'js/nuvem.js', 'js/potes.js', 'js/relatorio.js',
   'js/telas/backup.js', 'js/telas/cartao.js', 'js/telas/config.js', 'js/telas/contas.js', 'js/telas/desejos.js',
   'js/telas/dividas.js', 'js/telas/extrato.js', 'js/telas/inicio.js', 'js/telas/metas-formularios.js',
-  'js/telas/metas.js', 'js/telas/registrar.js', 'js/telas/relatorio.js',
+  'js/telas/metas.js', 'js/telas/nuvem.js', 'js/telas/registrar.js', 'js/telas/relatorio.js',
 ];
 
 self.addEventListener('install', (e) => {

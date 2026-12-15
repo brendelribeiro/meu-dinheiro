@@ -30,7 +30,7 @@ export function lerBackup(texto, nomesDasTabelas) {
 }
 
 /** Um registro quebrado impediria o app de abrir, então a conferência vem antes de gravar. */
-function registroValido(tabela, r) {
+export function registroValido(tabela, r) {
   if (typeof r?.id !== 'string' || Number.isNaN(Date.parse(r.atualizadoEm))) return false;
   const inteiro = (n) => Number.isSafeInteger(n) && n >= 0;
   const dia = (d) => /^\d{4}-\d\d-\d\d$/.test(d);

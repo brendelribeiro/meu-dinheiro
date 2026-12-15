@@ -4,6 +4,7 @@ import { gravarComoEsta, listarTudo, substituirTudo, TABELAS } from '../banco.js
 import { dataBR, hoje } from '../formato.js';
 import { instalar, podeInstalar, rodandoInstalado } from '../instalar.js';
 import { avisar, html } from '../interface.js';
+import { estadoNuvem } from '../nuvem.js';
 
 // Cada aparelho lembra do próprio backup, por isso a data não fica junto dos dados.
 const CHAVE = 'ultimo-backup';
@@ -29,7 +30,9 @@ export function secaoBackup() {
   return html`<section class="config backup">
     <div>
       <h2>Backup</h2>
-      <p>Seus dados ficam só neste navegador. Se você limpar os dados dele ou perder o aparelho, só o backup recupera.
+      <p>${estadoNuvem().conectado
+        ? 'Seus dados também estão na sua conta. O backup é uma cópia extra, guardada por você.'
+        : 'Seus dados ficam só neste navegador. Se você limpar os dados dele ou perder o aparelho, só o backup recupera.'}
         ${ultimo ? `Último backup: ${dataBR(hoje(new Date(ultimo)))}.` : 'Você ainda não fez backup neste aparelho.'}</p>
       <div class="meta-acoes">
         <button class="principal" type="button" data-baixar>Baixar backup</button>
